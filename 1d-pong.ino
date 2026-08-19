@@ -1,8 +1,3 @@
-# 1D-pong
-
-## Arduino-kode
-
-```
 /*
   "1D Pong"
 
@@ -30,10 +25,10 @@ byte playerLedPin[] =   {6, 9}; // Pins for LEDs in buttons
 
 int gameSpeedMin    =       100; // min game-speed
 int gameSpeedMax    =        5; // max game-speed
-int gameSpeedStep   =        1; // fasten up when change direction
+int gameSpeedStep   =        5; // fasten up when change direction
 int ballSpeedMax    =        1; // max ball-speed
-int ballBoost0      =       50; // superboost on last position
-int ballBoost1      =       25; // boost on forelast position
+int ballBoost0      =       60; // superboost on last position
+int ballBoost1      =       45; // boost on forelast position
 byte playerColor[]  =  {0, 96}; // red & green
 int winRounds       =       3; // x winning rounds for winning game
 int endZoneSize     =        5; // size endzone
@@ -48,6 +43,7 @@ int endZoneColor2    =      96; // color endzone
 boolean activeGame = false;                 // true when game is active
 unsigned long previousMoveMillis;           // time of last ball move
 unsigned long previousButtonMillis;         // time of last button-press
+const unsigned long buttonTimeWindow = 1000;// 1 second in milliseconds
 int playerButtonPressed[2];                 // ball-position where button was pressed; „-1“ button not pressed
 int previousButtonPos = -1;                 // position of last button-press
 byte previousButtonColor;                   // color of field for last Button-press
@@ -241,7 +237,7 @@ void CheckButtons()
   {
     // player pressed button?
     //if (playerButtonPressed[i] == -1 && digitalRead(playerBtnPin[i]) == LOW && (ballDir + 1) / 2 == i)
-    if (digitalRead(playerBtnPin[i]) == LOW && (ballDir + 1) / 2 == i)
+    if (digitalRead(playerBtnPin[i]) == LOW && (ballDir + 1) / 2 == i && (millis() - previousButtonMillis >= buttonTimeWindow))
       // (ballDir + 1) / 2 == i  -->  TRUE, when:
       // ballDir == -1  AND  i = 0  -->  player 0 is active player
       // ballDir == +1  AND  i = 1  -->  player 1 is active player
@@ -434,5 +430,3 @@ void Startbow()
       delay(750);
     }
 }
-
-```
